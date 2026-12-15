@@ -1,4 +1,4 @@
-"""Joules VIP fast-scalp signals on CFDs (gold, silver, oil, crypto). Random BUY/SELL at the live price, 1:2 or 1:3 targets, about 60 a day,
+"""Joules VIP fast-scalp signals on CFDs (forex pairs, gold, silver, oil, crypto). Random BUY/SELL at the live price, 1:2 or 1:3 targets, about 60 a day,
 split into morning / afternoon / evening sessions. Posts to your channel (TELEGRAM_CHAT_ID), or to a separate chat if you add a SCALP_CHAT_ID secret.
 Run every 30 minutes on weekdays: python scalp_bot.py"""
 import json, os, random, sys, time
@@ -15,6 +15,16 @@ INSTRUMENTS = {      # Twelve Data symbol: (name shown in the signal, number of 
     "WTI/USD": ("US OIL", 2),
     "BTC/USD": ("BITCOIN", 1),
     "ETH/USD": ("ETHEREUM", 2),
+    "EUR/USD": ("EURUSD", 5),
+    "GBP/USD": ("GBPUSD", 5),
+    "USD/JPY": ("USDJPY", 3),
+    "AUD/USD": ("AUDUSD", 5),
+    "USD/CAD": ("USDCAD", 5),
+    "USD/CHF": ("USDCHF", 5),
+    "NZD/USD": ("NZDUSD", 5),
+    "GBP/JPY": ("GBPJPY", 3),
+    "EUR/JPY": ("EURJPY", 3),
+    "EUR/GBP": ("EURGBP", 5),
 }
 MIN_RISK_PCT = 0.00038   # smallest stop distance as a share of the price (about $1.50 on gold)
 STATE = Path("state/scalp.json")
@@ -42,7 +52,7 @@ SESSION_TEXT = {   # opening and closing messages (times are Nigeria time)
         "Rise and shine, it's another day to go after the money again 💰\n\n"
         "🔥 <b>JOULES VIP · MORNING SESSION is LIVE</b>\n"
         "🕖 07:00 – 11:30 (Nigeria time)\n"
-        "📊 CFD scalps (gold, silver, oil, crypto) · 1:2 and 1:3\n\n"
+        "📊 CFD scalps (forex pairs, gold, silver, oil, crypto) · 1:2 and 1:3\n\n"
         "Charts open? Coffee ready? 😎 Let's get it. Ready? 🚀",
         "☕ <b>Morning session done!</b>\n"
         "Let's take a 30-minute break 😮‍💨 Stretch, drink some water, reset your mind.\n\n"
@@ -52,7 +62,7 @@ SESSION_TEXT = {   # opening and closing messages (times are Nigeria time)
         "Break's over and we're back for round two 💰\n\n"
         "🔥 <b>JOULES VIP · AFTERNOON SESSION is LIVE</b>\n"
         "🕛 12:00 – 16:30 (Nigeria time)\n"
-        "📊 CFD scalps (gold, silver, oil, crypto) · 1:2 and 1:3\n\n"
+        "📊 CFD scalps (forex pairs, gold, silver, oil, crypto) · 1:2 and 1:3\n\n"
         "Eyes on the charts, stay disciplined. Ready? 🚀",
         "🌇 <b>Afternoon session done!</b>\n"
         "Time for another 30-minute break 😮‍💨 Breathe, hydrate, reset.\n\n"
@@ -62,7 +72,7 @@ SESSION_TEXT = {   # opening and closing messages (times are Nigeria time)
         "Final round of the day, let's finish strong 💰\n\n"
         "🔥 <b>JOULES VIP · EVENING SESSION is LIVE</b>\n"
         "🕔 17:00 – 22:00 (Nigeria time)\n"
-        "📊 CFD scalps (gold, silver, oil, crypto) · 1:2 and 1:3\n\n"
+        "📊 CFD scalps (forex pairs, gold, silver, oil, crypto) · 1:2 and 1:3\n\n"
         "Last session of the day. Stay sharp! 🚀",
         "🌃 <b>That's a wrap, traders!</b> 🏁\n"
         "The evening session is closed. Day recap coming up next 📊\n\n"
